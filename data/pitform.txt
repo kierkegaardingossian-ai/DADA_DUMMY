@@ -185,6 +185,7 @@ It may also reproduce the very difficulties it was constituted to address. A pit
 Investigate these possibilities rather than treating pitforming as an established solution.
 
 More hints:
+Since pitforming is a new notion, it is unlikely the reader will have heard of it; you might wish to explain the concept a little it, or a lot - up to you!!
 Heidegger on Gerede, das Man
 Pierre Bordieu
 Thorstein Veblen
