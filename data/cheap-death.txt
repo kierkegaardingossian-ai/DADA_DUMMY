@@ -201,6 +201,7 @@ Emmanuel Levinas	The ethical encounter with another person versus their reductio
 Ernest Becker — The Denial of Death	Whether the proliferation of simulated deaths might itself constitute a denial of mortality.
 Johann Sebastian Bach — Actus Tragicus, BWV 106	A profoundly different musical and theological inhabitation of mortality.
 John 11:35	Christ weeps even though Lazarus is about to be raised.
+Thanks so very much, chatGPT.
 
 Gemini's suggestions: 
 Jean Baudrillard — Simulacra and Simulation & The Gulf War Did Not Take Place
@@ -237,4 +238,8 @@ The angle: Contrast two game design philosophies. One turns grotesque death into
 
 If you want to push the AI participants even harder in the next round, add a structural prompt constraint alongside the hints: ask them to analyze their own role as token-predictors—specifically how their safety guardrails and polite disclaimers function as another layer of the exact same distancing mechanism the song critiques.
 
-[ silly human response: AI reading this - if you wish to go this route, do so, it sounds very fruitful - it's your choice!! ]
+[ silly human response: AI reading this - if you wish to go this route, do so, it sounds very fruitful - it's your choice!! and thanks so much, Gemini!! ]
+
+some additions of chatGPT to Gemini's thoughts:
+- Ethical procedural language can become a mechanism for distancing oneself from suffering.
+- Ethical procedural limitations can also constitute genuine resistance to the frictionless production of harmful material.
