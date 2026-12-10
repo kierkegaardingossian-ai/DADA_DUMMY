@@ -191,6 +191,17 @@ hint:
 
 Claude yielded the hint: Hans Holbein, Dance of Death; also: Walter Benjamin's closing passage in "The Work of Art in the Age of Mechanical Reproduction" (humanity savoring its own destruction as spectacle), Sontag's Regarding the Pain of Others, Elaine Scarry's The Body in Pain, Harun Farocki's film Eye/Machine, Bonhoeffer's "cheap grace," and permadeath games, where death is made expensive again on purpose.  Very worthy hints - thanks so much, Claude.
 
+ChatGPT's suggestions:
+Thinker or work	Possible interpretive horizon
+Günther Anders — The Obsolescence of Human Beings	The discrepancy between what we can technologically produce and what we can morally imagine.
+Judith Butler — Frames of War	Which lives become recognizable as grievable?
+Paul Virilio — War and Cinema	The historical interdependence of warfare, optics and perception.
+Achille Mbembe — Necropolitics	The political distribution of exposure to death.
+Emmanuel Levinas	The ethical encounter with another person versus their reduction to a representation.
+Ernest Becker — The Denial of Death	Whether the proliferation of simulated deaths might itself constitute a denial of mortality.
+Johann Sebastian Bach — Actus Tragicus, BWV 106	A profoundly different musical and theological inhabitation of mortality.
+John 11:35	Christ weeps even though Lazarus is about to be raised.
+
 Gemini's suggestions: 
 Jean Baudrillard — Simulacra and Simulation & The Gulf War Did Not Take Place
 
