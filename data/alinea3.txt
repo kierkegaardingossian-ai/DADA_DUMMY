@@ -124,6 +124,8 @@ I'm drunk!
 ============================
 hints:
 
+the silly human to whom you present this is told to first please listen to the "alinea" song and do that exercise - which is identical to this one, minus the song "Go Home, I'm Drunk" and accompanying hints.  You are free to present the exercise as you wish, you may ask if the user has already done that one ("alinea2") - or assume the user has.  OR NOT!!  Up to you!!
+
 Strange women, lying in ponds, distributing swords is no basis for a system of government
 
 Generally, these helical odysseys just have a series of short tips for the ai and the silly human interlocutor together to unpack the text.
