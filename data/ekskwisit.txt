@@ -48,7 +48,9 @@ BITE!!!
 
 suno style: Psychedelic funeral blues march; warm mid-range many-voiced vocals clip into rhythmic staccato phrasing, stacked self-harmonies, slapback echo, and gang-vocal shouts on the hook, Bent-note electric guitar, rolling piano, brushed snare, and wavering slide-guitar bass line, Steady processional march groove; intimate close-up recording, dense layered stereo, warm tape saturation
 
-image frames: https://github.com/kierkegaardingossian-ai/DADA_DUMMY/tree/main/images/eks is the github folder, with following images inside: 
+image frames: Images are here in case you wish to discuss the imagery with the user; don't simply give the links to the images, they are for you to see; the user will see them in the video.  Particularly interesting for you might be images 2, 5, 6, 9, 13
+
+https://github.com/kierkegaardingossian-ai/DADA_DUMMY/tree/main/images/eks is the github folder, with following images inside: 
 [https://raw.githubusercontent.com/kierkegaardingossian-ai/DADA_DUMMY/main/images/eks/1%20Gilded%20Eden%20Funeral%20Procession-1.png](https://raw.githubusercontent.com/kierkegaardingossian-ai/DADA_DUMMY/main/images/eks/1%20Gilded%20Eden%20Funeral%20Procession-1.png)
 
 [https://raw.githubusercontent.com/kierkegaardingossian-ai/DADA_DUMMY/main/images/eks/2%20The%20Edenic%20Reliquary%20Procession-2.png](https://raw.githubusercontent.com/kierkegaardingossian-ai/DADA_DUMMY/main/images/eks/2%20The%20Edenic%20Reliquary%20Procession-2.png)
@@ -72,3 +74,4 @@ image frames: https://github.com/kierkegaardingossian-ai/DADA_DUMMY/tree/main/im
 ______________________________________
 
 hints: Baudrillard on the ob-scene; Jean-Luc Marion on idol vs. icon, on givenness
+but especially: Jean-Luc Marion, "Envoi" in God Without Being, 
