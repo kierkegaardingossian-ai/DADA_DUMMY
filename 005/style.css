@@ -25,3 +25,20 @@ nav { display:flex; gap:1rem; flex-wrap:wrap; }
 .status { min-height:1.5rem; font-weight:600; }
 .row { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:.6rem; }
 hr { border:0; border-top:1px solid var(--line); margin:1.5rem 0; }
+
+/* Small additions for v0.05; the existing visual language is retained. */
+.subtitle {
+    font-family: Georgia, serif;
+    font-size: 1.2rem;
+    color: var(--accent);
+    margin-top: -.55rem;
+}
+.range-ends {
+    display: flex;
+    justify-content: space-between;
+    max-width: 420px;
+    gap: 1rem;
+}
+output { font-variant-numeric: tabular-nums; }
+#gate { border-left: 3px solid var(--accent); padding-left: 1rem; }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }

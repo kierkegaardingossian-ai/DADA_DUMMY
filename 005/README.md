@@ -1,53 +1,101 @@
-# phake DUMMY v0.03
+# phake DUMMY v0.05 — Polyphonic unFormation
 
-A static, readable HTML/JavaScript prototype. No framework, build step, analytics, or backend.
+A static, hand-editable alpha doorway. No framework, build step, analytics,
+backend, accounts, API keys or remote preference storage.
 
-## Files
+## Install / upgrade
 
-- `index.html`: launch doorway
-- `settings.html`: localStorage reader settings
-- `style.css`: shared presentation
-- `instructions.txt`: general odyssey instructions (plain text)
-- `data/<slug>.txt`: per-odyssey material (plain text)
+Copy the files in this folder into your existing DUMMY deployment. **Keep your
+existing data directory and alternate instruction files.** This package includes
+a small new `data/demo.txt`, not the complete existing GitHub exercise archive.
+The default slug and default instruction filename remain `defenestration_cat`
+and `instructions_1.txt`, respectively, as supplied in v0.04.
 
-## Deployment
+All application assets and source bases are relative to their own directory.
+They work in a site subdirectory without hardcoded hostnames. For example, if
+the doorway is at `https://example.org/dummy/index.html`, its default instruction
+source is `https://example.org/dummy/instructions_1.txt`. The outgoing AI prompt
+must contain absolute, publicly accessible source URLs. For GitHub Pages, put
+the files in the published directory. If your data are still on GitHub Raw,
+you can instead set either source base to that absolute URL (see HAND-EDITING).
 
-Upload the directory to GitHub Pages or another HTTPS static host. For a quick local test, run `python3 -m http.server 8000` in this directory and visit `http://localhost:8000/?slug=defenestration-cat`. Opening `index.html` directly with `file://` may fail because `fetch()` is restricted.
+For a local UI test, serve this folder using `python3 -m http.server 8000` and
+visit `http://localhost:8000/?slug=demo`. A remote AI cannot retrieve localhost
+or local file URLs. Do not expect a real odyssey from such a test; host the
+files publicly first. Opening HTML via file:// may block fetch or storage.
 
-The two source-location constants are at the beginning of `index.html`'s JavaScript:
+## Links
 
-```javascript
-const INSTRUCTIONS_URL = new URL("./instructions.txt", window.location.href);
-const DATA_BASE_URL = new URL("./data/", window.location.href);
-```
+| Parameter | Meaning |
+| --- | --- |
+| slug | Exercise ID and default single data filename stem |
+| i | Alternate instruction filename stem; omitted/empty uses instructions_1.txt |
+| g=1 | Quiet loading screen, then same-tab redirect on success |
+| instructions | Additional reader request, up to 1,000 characters |
+| t | Ordered dot-separated data filename stems; replaces the single slug source; up to eight |
+| e | Entry point (context only, up to 160 characters) |
+| lvl | Per-launch grade 5–12, undergraduate, graduate or specialist |
+| ln | Per-launch word target, 150–5000; rough range 2/3–4/3 of target |
+| n=1 | Open in new tab (requires click); n=0 forces same tab |
 
-Change them to absolute HTTPS URLs if your sources are elsewhere. The browser must be able to fetch them (CORS applies for cross-origin sources), and ChatGPT must separately be able to retrieve them. A successful browser check does **not** prove ChatGPT can read the URLs.
+Examples:
 
-Public odyssey URL example: `https://YOURHOST.example/?slug=defenestration-cat`.
+- `./index.html?slug=demo`
+- `./index.html?slug=defenestration_cat&i=instructions_1&g=1`
+- `./index.html?slug=demo&t=demo.other-text&e=solages&lvl=9&ln=900`
 
-Optional short override: `?slug=defenestration-cat&instructions=Focus+on+the+refrain` (up to 1,000 characters). The override is not a replacement for the instructions file.
+The last example requires `data/other-text.txt`. With multiple texts, slug is
+the stable exercise ID; if absent, the first t stem becomes the ID. Data are
+included as URLs in exact order; no text is embedded. URL overrides are scoped
+to that launch and do not alter stored reader preferences.
 
-The launch prompt includes the **URLs**, not the contents, of the two text files. The browser uses `fetch()` only to check existence and report sizes. `URLSearchParams` builds the ChatGPT `q` link; no gzip or custom character substitutions are used.
+The existing experimental Claude launch remains selectable. The provider list
+is now centralized in preferences.js; remove its Claude entry to disable it.
+The receiving AI may not accept or prefill the q parameter or retrieve the files.
+The prompt is inspectable and copyable. Perplexity is not included yet; verify
+its prompt-link behavior before enabling another provider.
 
-## Important limitations
+## Local preferences and voluntary friction
 
-- ChatGPT may be unable to retrieve public files or may read only part of them. The prompt explicitly requires disclosure of retrieval failures.
-- A roughly 5,000-character launch-URL budget is a conservative experimental guard, not an official limit.
-- Browser localStorage preferences are not parental controls. Use separate browser profiles on shared computers.
-- Public text files are publicly inspectable; `robots.txt` is not secrecy or IP protection.
-- Add the real song URL to `FIFTH_GRADE_SONG_URL` in `settings.html` when available.
-- The browser's source-file check requires same-origin files or CORS-enabled cross-origin hosting.
-- Changing settings while a doorway tab is already open requires reloading that doorway tab before launch.
+Existing v0.04 settings are read from the same localStorage key. The two length
+sliders preserve the existing four word-range choices and add an expansive fifth
+choice. Existential punch is separate from insult and Woodshed permissions.
+Adaptive A/B/C is the default level of encounter, punch defaults to 5/10, and
+new-tab mode defaults off. The reader's prior opt-in settings are retained.
+Review them before using g=1 on a shared computer; preferences are not parental
+controls.
 
-## v0.03 — alternative instructions and direct-launch loading
+Exercise rules live in exercises.js. No rules are enabled by default. An
+exercise may list prerequisites and/or a ponderDays delay. Missing prerequisites
+are linked; delay starts on the first eligible visit after prerequisites. Gates
+apply to the exercise slug and any listed text slugs. The launch attempt records
+only the exercise slug (not each constituent text). This is deliberately
+non-strict local friction, not evidence of completion, consent or learning.
+Clearing local records resets the gates. Storage is scoped to browser origin and
+profile; moving hosts does not transfer settings or records.
 
-- `?slug=defenestration_cat` displays the ordinary doorway.
-- `?slug=defenestration_cat&g=1` displays a brief loading screen and redirects to ChatGPT as soon as the two source files pass checks.
-- `?slug=defenestration_cat&i=instructions_1&g=1` selects `instructions_1.txt` in the GitHub repository root.
-- If `i` is absent or empty, the default is `instructions.txt`. A valid but missing alternative file produces a visible error, **not** a silent fallback.
-- `instructions=` still appends a short additional reader request and is independent of `i`.
-- `g=1` uses `window.location.replace()`; it does not create an extra Back-history entry.
-- On any validation/fetch error, the loading screen gives way to the regular doorway with the error message.
-- The URL constants in `index.html` point to the user's GitHub Raw repository. Change `INSTRUCTIONS_BASE_URL` and `DATA_BASE_URL` if moving the files.
-- The default `instructions.txt` must exist in the GitHub repository root. If your actual standard file is `instructions_1.txt`, change `DEFAULT_INSTRUCTIONS` to that filename.
-- No artificial loading delay is introduced. Browser-local settings still apply in direct mode.
+If g=1 and new-tab mode are both selected, the doorway appears after checking
+the files and requires a click (automatic pop-ups are often blocked). When a
+source fails, its URL/status is displayed. Returning from settings retains the
+doorway's full query string; g=1 will launch upon return if all gates pass.
+
+## Limits
+
+The browser checks the files, but the AI retrieves them separately. It might
+fail or retrieve only part of them; the prompt requests honest disclosure.
+The 5000-character encoded URL budget is experimental, not an official limit.
+A longer prompt remains copyable. The program never embeds entire source texts.
+Public source URLs are not private or IP protection. Preferences and query
+overrides go to the AI provider, and may appear in browser history.
+Do not place confidential material in the public files or launch URL.
+
+The general instructions include a source-image retrieval discipline and a
+provisional cycling-exercise convention; those are AI instructions, not image
+viewing or randomization implemented by the doorway itself.
+
+## Optional developer test
+
+With Node.js installed, run `node tests/smoke.cjs`. This dependency-free test
+simulates a small DOM, storage, fetch and navigation; it does not contact any AI
+provider. It covers link composition, relative paths, settings migration,
+validation, local gates, and launch behavior. It is not a real browser test.

@@ -3,13 +3,15 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>phake DUMMY — reader settings (v0.04)</title>
-    <link rel="stylesheet" href="style.css">
+    <title>phake DUMMY — reader settings (v0.05)</title>
+    <link rel="stylesheet" href="./style.css">
+    <script src="./preferences.js"></script>
 </head>
 <body>
 <main>
-    <div class="kicker">phake DUMMY · v0.04</div>
+    <div class="kicker">phake DUMMY · v0.05</div>
     <h1>Reader settings</h1>
+    <p class="subtitle">Polyphonic unFormation</p>
     <section class="panel notice">
         <h2>Shared browser warning</h2>
         <p>Preferences belong to this browser profile, not a particular person. Anyone sharing the profile can inherit them. For children, use a separate browser profile; these settings are not parental controls. AI output can be unpredictable.</p>
@@ -37,7 +39,7 @@
             <div class="panel notice">
                 <strong>Beware the fifth-grade flattening!!</strong>
                 <p>Much contemporary communication is simplified, sometimes toward fifth-grade readability. Accessibility can be valuable; habitual simplification can also diminish our encounters with difficult language and ideas. Reading-level scores are crude proxies, not measures of wisdom.</p>
-                <p><a id="songLink" href="https://www.youtube.com/watch?v=HIXWXv_CVdI" aria-disabled="true" target="_blank">Our Fifth Grade Level song</a></p>
+                <p><a id="songLink" href="https://www.youtube.com/watch?v=HIXWXv_CVdI" target="_blank" rel="noopener noreferrer">Our Fifth Grade Level song</a></p>
             </div>
             <label class="check"><input type="checkbox" name="stretch"> Occasionally stretch the prose beyond my selected level</label>
             <label for="granularity">Scholarly granularity</label>
@@ -61,20 +63,41 @@
             </select>
         </section>
 
-        <!-- OPTIONAL PROVIDER SELECTOR: comment out this entire section to disable Claude. -->
-        <section class="panel" id="providerBlock">
+        <section class="panel">
+            <h2>Launch and encounter</h2>
             <label for="provider">Launch odyssey in</label>
-            <select id="provider" name="provider">
-                <option value="chatgpt">ChatGPT</option>
-                <option value="claude">Claude (experimental)</option>
+            <select id="provider" name="provider"></select>
+            <p class="muted"><small>Experimental providers may not accept a prefilled prompt. Use the doorway’s Copy launch prompt option if needed.</small></p>
+            <label class="check"><input type="checkbox" name="newTab"> Open the AI in a new tab</label>
+            <label for="encounter">Preferred level of encounter</label>
+            <select name="encounter" id="encounter">
+                <option value="adaptive">Adaptive — move among A, B and C</option>
+                <option value="A">A — Orientation</option>
+                <option value="B">B — Intellectual scaffolding</option>
+                <option value="C">C — Formational prerequisites</option>
             </select>
+            <p><small>Some things can be explained; others require extended reading, practices or experience. An AI conversation cannot certify formation.</small></p>
         </section>
-        <!-- END OPTIONAL PROVIDER SELECTOR -->
+
+        <section class="panel">
+            <h2>Existential punch</h2>
+            <label for="punch">Force of examination: <output id="punchValue" for="punch">5</output>/10</label>
+            <input type="range" id="punch" name="punch" min="1" max="10" value="5">
+            <div class="range-ends"><small>1 — Gentle</small><small>10 — Maximum warranted force</small></div>
+            <p><small>How directly should an AI articulate unsettling moral, spiritual, institutional or existential implications? This is independent of insult permission and the Woodshed. Stronger claims still need evidence; the reader can ask for less intensity at any time.</small></p>
+        </section>
+
         <section class="panel">
             <h2>Response length</h2>
-<label for="openingLength">Opening response length</label><select id="openingLength" name="openingLength"><option value="brief">Brief</option><option value="standard">Standard</option><option value="substantial">Substantial</option><option value="extended">Extended</option></select>
-<label for="followupLength">Follow-up response length</label><select id="followupLength" name="followupLength"><option value="brief">Brief</option><option value="standard">Standard</option><option value="substantial">Substantial</option><option value="extended">Extended</option></select>
-</section>
+            <label for="openingLength">Opening response: <output id="openingValue" for="openingLength"></output></label>
+            <input type="range" id="openingLength" name="openingLength" min="0" max="4" step="1" value="2">
+            <div class="range-ends"><small>Brief</small><small>Expansive</small></div>
+            <label for="followupLength">Follow-up responses: <output id="followupValue" for="followupLength"></output></label>
+            <input type="range" id="followupLength" name="followupLength" min="0" max="4" step="1" value="1">
+            <div class="range-ends"><small>Brief</small><small>Expansive</small></div>
+            <p><small>Approximate word ranges, not tests or quotas. A narrow question may warrant a much shorter answer.</small></p>
+        </section>
+
         <fieldset>
             <legend>Optional Skeltonian insults</legend>
             <label class="check"><input type="checkbox" name="insultsEnabled"> Enable playful verbal mischief</label>
@@ -106,29 +129,36 @@
 
         <button type="submit">Save preferences</button>
         <button type="button" class="secondary" id="reset">Reset defaults</button>
-        <a class="button secondary" id="back" href="index.html">Return to doorway</a>
+        <a class="button secondary" id="back" href="./index.html">Return to doorway</a>
         <p class="status" id="status" role="status" aria-live="polite"></p>
     </form>
+    <section class="panel">
+        <h2>Local exercise records</h2>
+        <p><small>Some exercises may use browser-local launch history or a Gentle Ponder Speed Bump. A recorded launch does not mean completion or understanding. These records never leave this browser through DUMMY.</small></p>
+        <button type="button" class="secondary" id="clearHistory">Clear local exercise records</button>
+        <p id="historyStatus" role="status"></p>
+    </section>
     <p><small>No analytics, accounts, or server-side preference storage in this prototype. Your settings are included in the prompt sent to your selected AI when you launch an odyssey.</small></p>
 </main>
 <script>
     "use strict";
 
-    const SETTINGS_KEY = "phakeDummySettingsV2";
-    const FIFTH_GRADE_SONG_URL = "https://www.youtube.com/watch?v=HIXWXv_CVdI"; // Add a real public song URL here when ready.
-    const defaults = {
-        provider: "chatgpt", openingLength: "substantial", followupLength: "standard",
-        grade: "12", granularity: "moderate", art: "occasional", ai: "mixed",
-        stretch: false, insultsEnabled: false, bite: 7, terms: [],
-        woodshedEnabled: false, woodshedMethod: "elenchus",
-        woodshedIntensity: 3, woodshedHumor: false
-    };
+    // HUMAN EDITING AREA — the song link and other interface text.
+    const FIFTH_GRADE_SONG_URL = "https://www.youtube.com/watch?v=HIXWXv_CVdI";
+    const LENGTH_KEYS = Object.keys(LENGTHS);
 
     const form = document.getElementById("form");
     const status = document.getElementById("status");
     const songLink = document.getElementById("songLink");
     const query = new URLSearchParams(window.location.search);
     const returnUrl = query.get("return");
+    const providerSelect = form.elements.provider;
+    for (const [key, provider] of Object.entries(PROVIDERS)) {
+        const option = document.createElement("option");
+        option.value = key;
+        option.textContent = provider.name + (provider.experimental ? " (experimental)" : "");
+        providerSelect.append(option);
+    }
 
     if (FIFTH_GRADE_SONG_URL) {
         songLink.href = FIFTH_GRADE_SONG_URL;
@@ -141,25 +171,24 @@
     // Only allow a return URL on this same origin.
     if (returnUrl) {
         try {
-            const destination = new URL(returnUrl);
-            if (destination.origin === window.location.origin) {
+            const destination = new URL(returnUrl, window.location.href);
+            const doorway = new URL("./index.html", window.location.href);
+            if (destination.origin === doorway.origin &&
+                (destination.pathname === doorway.pathname || destination.pathname === new URL("./", window.location.href).pathname)) {
                 document.getElementById("back").href = destination.href;
             }
         } catch { /* Keep the default return link. */ }
     }
 
     function populate() {
-        let saved = {};
-        try {
-            saved = JSON.parse(localStorage.getItem(SETTINGS_KEY) || "{}");
-        } catch { /* Fall back to defaults. */ }
-
-        const settings = { ...defaults, ...saved };
+        const settings = readSettings();
         for (const [name, value] of Object.entries(settings)) {
             if (name === "terms") {
                 form.querySelectorAll('[name="terms"]').forEach(input => {
                     input.checked = Array.isArray(value) && value.includes(input.value);
                 });
+            } else if (name === "openingLength" || name === "followupLength") {
+                form.elements[name].value = LENGTH_KEYS.indexOf(value);
             } else if (typeof value === "boolean") {
                 if (form.elements[name]) form.elements[name].checked = value;
             } else if (form.elements[name]) {
@@ -172,17 +201,24 @@
     function updateOutputs() {
         document.getElementById("biteValue").value = form.elements.bite.value;
         document.getElementById("woodshedValue").value = form.elements.woodshedIntensity.value;
+        document.getElementById("punchValue").value = form.elements.punch.value;
+        document.getElementById("openingValue").value = LENGTHS[LENGTH_KEYS[Number(form.elements.openingLength.value)]] + " words";
+        document.getElementById("followupValue").value = LENGTHS[LENGTH_KEYS[Number(form.elements.followupLength.value)]] + " words";
     }
 
-    form.elements.bite.addEventListener("input", updateOutputs);
-    form.elements.woodshedIntensity.addEventListener("input", updateOutputs);
+    for (const input of form.querySelectorAll('input[type="range"]')) {
+        input.addEventListener("input", updateOutputs);
+    }
 
     form.addEventListener("submit", event => {
         event.preventDefault();
         const settings = {
-            provider: form.elements.provider?.value === "claude" ? "claude" : "chatgpt",
-            openingLength: form.elements.openingLength?.value || "substantial",
-            followupLength: form.elements.followupLength?.value || "standard",
+            provider: form.elements.provider.value,
+            openingLength: LENGTH_KEYS[Number(form.elements.openingLength.value)],
+            followupLength: LENGTH_KEYS[Number(form.elements.followupLength.value)],
+            punch: Number(form.elements.punch.value),
+            encounter: form.elements.encounter.value,
+            newTab: form.elements.newTab.checked,
             grade: form.elements.grade.value,
             granularity: form.elements.granularity.value,
             art: form.elements.art.value,
@@ -198,7 +234,7 @@
         };
 
         try {
-            localStorage.setItem(SETTINGS_KEY, JSON.stringify(settings));
+            localStorage.setItem(SETTINGS_KEY, JSON.stringify(normalizeSettings(settings)));
             status.textContent = "Preferences saved in this browser profile.";
         } catch {
             status.textContent = "Storage unavailable: preferences could not be saved.";
@@ -212,6 +248,17 @@
             status.textContent = "Preferences reset to defaults.";
         } catch {
             status.textContent = "Storage unavailable: reset failed.";
+        }
+    });
+
+    document.getElementById("clearHistory").addEventListener("click", () => {
+        if (!window.confirm("Clear all DUMMY launch and pondering records in this browser profile?")) return;
+        try {
+            localStorage.removeItem(LAUNCH_HISTORY_KEY);
+            localStorage.removeItem(PONDER_KEY);
+            document.getElementById("historyStatus").textContent = "Local exercise records cleared.";
+        } catch {
+            document.getElementById("historyStatus").textContent = "Browser storage is unavailable.";
         }
     });
 
